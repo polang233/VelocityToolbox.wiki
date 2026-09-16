@@ -8,9 +8,10 @@ Velocity 4.0+ 运维工具箱，需要 Java 25+。
 - [子服客户端版本限制](https://github.com/polang233/VelocityToolbox/wiki/Server-Versions)
 - [语言文件](https://github.com/polang233/VelocityToolbox/wiki/Language)
 - [完整默认配置](https://github.com/polang233/VelocityToolbox/wiki/Configuration)
-- [升级到 1.3.0](https://github.com/polang233/VelocityToolbox/wiki/Upgrade)
 - [English](https://github.com/polang233/VelocityToolbox/wiki/English)
 
 资源包在 config.yml 的 resource-packs 中配置，HTTP 托管在 pack-host 中配置。两者默认关闭；启用前替换示例文件及子服名，删除不用的样例。
+
+旧配置可以继续使用，需要下发时再补充 resource-packs，不加这段也不会启用下发。语言文件改动不多的话，建议备份后移走旧文件，再执行 /vtb reload 重新生成；自定义文案可按新键名补回。
 
 [下载](https://github.com/polang233/VelocityToolbox/releases/latest) · [问题与建议](https://github.com/polang233/VelocityToolbox/issues)

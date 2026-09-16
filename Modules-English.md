@@ -8,17 +8,17 @@ Use `/vtb plugin list` to list metadata, `inspect id` to inspect dependencies an
 
 Required dependencies block unloading. VTB cleans registered commands, listeners, tasks, identifiable channels and class loaders. Plugins must close their own threads and external connections. Inspection cannot guarantee safe hot updates.
 
-## Servers and entries
-
-`/vtb server hosts [index]` groups players by the domain and port they used to join. Click to expand players and latency; hover for connection details. Entry information comes from clients and does not change DNS or routing.
-
-`server-versions` applies min/max/allow/deny to the target backend. A denied switch keeps the current backend; a denied initial join disconnects with the reason. Invalid reloads keep previous rules. Invalid first loading blocks backend connections until fixed.
-
 ## Resource packs
 
 `pack-host` serves ZIPs and computes SHA-1, with request, concurrency and bandwidth limits. `resource-packs` chooses variants by server, client version and permission, then sends URLs and tracks responses. The modules have independent switches; delivery supports local files and external URLs.
 
 Use `/vtb pack list`, `status player` and `resend player`. A running HTTP listener does not prove public reachability or successful client loading. See [resource packs](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs-English).
+
+## Servers and entries
+
+`/vtb server hosts [index]` groups players by the domain and port they used to join. Click to expand players and latency; hover for connection details. Entry information comes from clients and does not change DNS or routing.
+
+`server-versions` applies min/max/allow/deny to the target backend. A denied switch keeps the current backend; a denied initial join disconnects with the reason. Invalid reloads keep previous rules. Invalid first loading blocks backend connections until fixed.
 
 ## Status and configuration
 

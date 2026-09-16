@@ -2,7 +2,9 @@
 
 [English](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs-English) · [完整配置注释](https://github.com/polang233/VelocityToolbox/wiki/Configuration)
 
-pack-host 提供 HTTP 下载，resource-packs 按子服、版本和权限下发。两者默认关闭。自托管来源需开启 pack-host，并设置玩家可访问的 public-url；外部链接可单独下发。
+resource-packs 可设置全服默认资源包，并按子服、版本和权限分配；pack-host 提供 HTTP 下载。两者默认关闭。自托管来源需开启 pack-host，并设置玩家可访问的 public-url；外部链接可单独下发。
+
+旧配置可以继续使用，需要下发时再补上 resource-packs，不加这段也不会启用下发。
 
 ## Minecraft 原版如何加载资源包
 
@@ -109,7 +111,7 @@ VTB 只管理自己的包。旧客户端收到后端包后，以后端为准，�
 
 重载校验失败保留旧规则；首次加载失败则关闭下发。ZIP 建议先写临时文件再替换。public-url 留空选择局域网地址，公网玩家需要可访问的公网地址或反代。
 
-配置升级见 [升级到 1.3.0](https://github.com/polang233/VelocityToolbox/wiki/Upgrade)，验证记录见 [维护记录](https://github.com/polang233/VelocityToolbox/blob/main/docs/maintainer/README.md)。
+实现与验证记录见 [维护记录](https://github.com/polang233/VelocityToolbox/blob/main/docs/maintainer/README.md)。
 
 ## 自托管能力与局限
 

@@ -32,10 +32,7 @@ pack:
 
 语言键使用小写和短横线，例如 plugin.inspect.issue.no-source-jar。旧版结构不再兼容；检测到旧文件时会暂用随包默认语言，并在启动或重载时提示需要重新生成。
 
-1. 备份原语言文件。
-2. 将旧文件移出 lang/ 目录。
-3. 执行 /vtb reload，重新生成 zh_cn.yml、zh_tw.yml 和 en_us.yml。
-4. 按新版键名重新合并需要保留的自定义文字。
+如果语言文件没改多少，建议备份后移走旧文件，执行 /vtb reload 重新生成。自定义文案较多的话，保留备份，参照新版键名把需要的文字补回。
 
 自定义文件名不会自动生成，可从 [简体中文](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/lang/zh_cn.yml)、[繁體中文](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/lang/zh_tw.yml) 或 [英文](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/lang/en_us.yml) 复制模板。
 

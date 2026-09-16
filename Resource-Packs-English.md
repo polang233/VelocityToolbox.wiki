@@ -2,7 +2,9 @@
 
 [中文](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs)
 
-pack-host serves ZIP files over HTTP; resource-packs selects and sends packs. Both default to disabled. Hosted sources need pack-host and a public-url reachable by players. External URLs work without local hosting.
+resource-packs sets network-wide defaults and chooses packs by backend, client version and permission; pack-host serves ZIP files over HTTP. Both default to disabled. Hosted sources need pack-host and a public-url reachable by players. External URLs work without local hosting.
+
+Existing configuration still works. Add resource-packs when you want pack delivery; leaving it out keeps delivery disabled.
 
 ## How Minecraft loads a resource pack
 

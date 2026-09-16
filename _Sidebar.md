@@ -4,7 +4,6 @@
 - [版本限制](https://github.com/polang233/VelocityToolbox/wiki/Server-Versions)
 - [语言文件](https://github.com/polang233/VelocityToolbox/wiki/Language)
 - [默认配置](https://github.com/polang233/VelocityToolbox/wiki/Configuration)
-- [升级说明](https://github.com/polang233/VelocityToolbox/wiki/Upgrade)
 - [English](https://github.com/polang233/VelocityToolbox/wiki/English)
 - [Modules](https://github.com/polang233/VelocityToolbox/wiki/Modules-English)
 - [Resource packs](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs-English)

@@ -12,12 +12,6 @@
 
 正在被硬依赖的插件不能卸载。清理包括命令、监听器、任务、部分通道和类加载器；插件自建线程、数据库和外部连接仍需它自己关闭。检查结果不等于任意插件都可安全热更新。
 
-## 子服与入口
-
-`/vtb server hosts [序号]` 按玩家加入时使用的域名与端口分组，显示人数、玩家和延迟。点击展开或收起，悬停可查看更多连接信息。这里显示客户端提供的入口信息，不修改 DNS 或路由。
-
-`server-versions` 按目标子服检查 min/max/allow/deny。切服被拒时保留原服；首次进入被拒时断开并显示原因。重载失败保留旧规则，首次加载失败则阻止子服连接，修复后重载。详见 [版本限制](https://github.com/polang233/VelocityToolbox/wiki/Server-Versions)。
-
 ## 资源包
 
 托管和下发放在同一模块介绍，因为自托管文件可以直接参与下发；两者独立开关。
@@ -29,6 +23,12 @@
 - `/vtb pack resend 玩家`：重新计算并下发，没有匹配包时说明原因。
 
 托管成功启动不代表公网可达，也不代表客户端已加载。详见 [资源包原理与配置](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs)。
+
+## 子服与入口
+
+`/vtb server hosts [序号]` 按玩家加入时使用的域名与端口分组，显示人数、玩家和延迟。点击展开或收起，悬停可查看更多连接信息。这里显示客户端提供的入口信息，不修改 DNS 或路由。
+
+`server-versions` 按目标子服检查 min/max/allow/deny。切服被拒时保留原服；首次进入被拒时断开并显示原因。重载失败保留旧规则，首次加载失败则阻止子服连接，修复后重载。详见 [版本限制](https://github.com/polang233/VelocityToolbox/wiki/Server-Versions)。
 
 ## 公共命令与语言
 

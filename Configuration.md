@@ -1,8 +1,8 @@
 # 完整默认配置
 
-适用于 1.3.0。[配置源文件](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/config.yml) · [升级说明](https://github.com/polang233/VelocityToolbox/wiki/Upgrade)
+适用于 1.3.0。[配置源文件](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/config.yml)
 
-已有配置不会自动覆盖。启用模块前替换样例文件及子服名，删除不用的定义。
+已有配置不会自动覆盖，也不必整份替换。需要下发时再补充 resource-packs，不加这段也不会启用下发。启用前替换样例文件及子服名，删除不用的定义。
 
 ```yaml
 # 语言文件名，不含 .yml：zh_cn（简体）、zh_tw（繁体）、en_us 或 lang/ 中的自定义文件。
