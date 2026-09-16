@@ -1,0 +1,66 @@
+<p align="center"><img src="https://raw.githubusercontent.com/polang233/VelocityToolbox/main/assets/logo.png" alt="VelocityToolbox" width="168"></p>
+
+# VelocityToolbox
+
+Plugin management, entry-domain diagnostics, server version rules, and resource pack hosting and delivery for Velocity.
+
+[中文](https://github.com/polang233/VelocityToolbox/blob/main/README.md) · [Wiki](https://github.com/polang233/VelocityToolbox/wiki/English) · [Releases](https://github.com/polang233/VelocityToolbox/releases) · [Modrinth](https://modrinth.com/plugin/velocitytoolbox)
+
+## Install
+
+Requires **Velocity 4.0+ and Java 25+**. Put the JAR in the proxy's plugins/ directory and start the proxy. Grant `velocitytoolbox.admin` and run `/vtb help`. The full command name is `/vtoolbox`.
+
+Version rules, HTTP hosting and pack delivery default to disabled. Replace example files and server names before enabling them. Apply configuration changes with `/vtb reload`.
+
+## Modules
+
+### Plugin management
+
+`/vtb plugin list|inspect|load|unload|reload` lists, inspects and manages proxy plugins, including cleanup reports. Required dependencies prevent unloading. Restart the proxy when updating permission, protocol or connection plugins.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/polang233/VelocityToolbox/main/assets/screenshot-plugin-load.png" alt="Loading a plugin" width="720">
+</p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/polang233/VelocityToolbox/main/assets/screenshot-plugin-unload.png" alt="Unloading a plugin and cleanup results" width="720">
+</p>
+
+### Servers and entries
+
+`/vtb server hosts` groups online players by their entry domain and shows ports and latency. Click an entry for player details.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/polang233/VelocityToolbox/main/assets/screenshot-vhosts.jpg" alt="Players grouped by entry domain" width="720">
+</p>
+
+`server-versions` restricts client versions per backend using min/max/allow/deny. It needs no ViaVersion and does not translate protocols.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/polang233/VelocityToolbox/main/assets/screenshot-server-versions.png" alt="Client version rules by backend" width="720">
+</p>
+
+### Resource packs
+
+`pack-host` serves ZIPs with download protection. `resource-packs` selects packs by backend, version and permission and tracks loading. Enable each module separately.
+
+- `url: "@filename.zip"` uses VTB hosting with an automatic URL and SHA-1.
+- External HTTP/HTTPS URLs download directly and require the actual hash.
+- `url: "@"` sends nothing and needs no hosting.
+
+For hosted files, `public-url` is the client's download address prefix. An empty value selects a local network address. Public servers need a reachable IP/domain with port forwarding or a reverse proxy.
+
+Clients on 1.20.3+ can stack packs. Older clients receive the first matching complete pack. A selected required pack disconnects on rejection, failure or timeout. Use `/vtb pack list`, `status player` and `resend player` to inspect or resend packs.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/polang233/VelocityToolbox/main/assets/screenshot-packs.png" alt="Client resource pack prompt" width="720">
+</p>
+
+## Status and documentation
+
+`/vtb info` shows module status. `/vtb reload` reloads configuration and language without reloading other plugins.
+
+[Modules and permissions](https://github.com/polang233/VelocityToolbox/wiki/Modules-English) · [Resource packs](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs-English) · [中文版本限制指南](https://github.com/polang233/VelocityToolbox/wiki/Server-Versions)
+
+Simplified Chinese, Traditional Chinese, English and custom MiniMessage language files are supported. Keys are grouped into common/main/plugin/server/pack. Old language formats use bundled text and show a regeneration notice. Back up and move the old files, then run /vtb reload to generate fresh copies. Set language to zh_tw for Traditional Chinese, or leave it empty to follow the system locale. Traditional Chinese locales select zh_tw; unsupported languages fall back to Simplified Chinese. bStats can be disabled in its configuration.
+
+[Issues](https://github.com/polang233/VelocityToolbox/issues) · [Maintenance notes](https://github.com/polang233/VelocityToolbox/blob/main/docs/maintainer/README.md)
