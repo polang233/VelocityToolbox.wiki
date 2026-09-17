@@ -106,8 +106,8 @@ VTB 只管理自己的包。旧客户端收到后端包后，以后端为准，�
 - /vtb pack list：查看来源、版本、权限和托管文件。
 - /vtb pack status 玩家：查看加载状态和强制要求，再按当前条件展示分配来源、匹配变体、版本或权限不符的原因。
 - /vtb pack resend 玩家：按当前规则重新下发，没有匹配包时说明原因。
-- /vtb pack check（1.3.1+）：读取磁盘配置并检查启用的模块，不应用配置、不创建文件或目录、不启动监听，也不发包。下发关闭时跳过其规则和资源包元数据检查。它不测试端口占用、公网连通或外链内容。
-- /vtb pack resend all（1.3.1+）：将当前在线玩家加入队列，每秒最多处理 5 人，各玩家仍使用配置的 delay。重复执行不会叠加队列；重载或停用取消剩余队列。结束时区分已安排、无适用包和离线等跳过情况，实际加载结果用 status 查看。
+- /vtb pack check（1.3.5+）：读取磁盘配置并检查启用的模块，不应用配置、不创建文件或目录、不启动监听，也不发包。下发关闭时跳过其规则和资源包元数据检查。它不测试端口占用、公网连通或外链内容。
+- /vtb pack resend all（1.3.5+）：将当前在线玩家加入队列，每秒最多处理 5 人，各玩家仍使用配置的 delay。重复执行不会叠加队列；重载或停用取消剩余队列。结束时区分已安排、无适用包和离线等跳过情况，实际加载结果用 status 查看。
 
 命令需 velocitytoolbox.admin，或 velocitytoolbox.command、velocitytoolbox.command.pack 及对应的 velocitytoolbox.command.pack.list/check/status/resend 动作权限。resend all 另需 velocitytoolbox.command.pack.resend.all。
 
@@ -117,7 +117,7 @@ VTB 只管理自己的包。旧客户端收到后端包后，以后端为准，�
 
 ## 自托管能力与局限
 
-1.3.1 起，重载与 pack check 会检查被下发规则引用的本地 ZIP：能否打开、根目录是否有 pack.mcmeta、JSON 和必要字段是否有效。元数据限制为 64 KiB、最多 64 层嵌套，支持旧 pack_format 和新版 min_format/max_format。错误带配置路径与文件名，重载失败保留旧规则。此检查不验证全部资源内容，也不代替客户端兼容性测试；外链只检查 URL 与显式哈希，不下载文件。
+1.3.5 起，重载与 pack check 会检查被下发规则引用的本地 ZIP：能否打开、根目录是否有 pack.mcmeta、JSON 和必要字段是否有效。元数据限制为 64 KiB、最多 64 层嵌套，支持旧 pack_format 和新版 min_format/max_format。错误带配置路径与文件名，重载失败保留旧规则。此检查不验证全部资源内容，也不代替客户端兼容性测试；外链只检查 URL 与显式哈希，不下载文件。
 
 VTB 读取本机 ZIP，提供 GET/HEAD 下载、文件哈希、限频和并发控制；它适合将已有资源包目录直接提供给玩家。外部直链由外部服务器提供，VTB 的托管限流不约束那个服务器。
 

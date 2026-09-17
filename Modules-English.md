@@ -14,7 +14,7 @@ Required dependencies block unloading. VTB cleans registered commands, listeners
 
 Use `/vtb pack list`, `status player` and `resend player`. Status includes the current assignment and variant matches, with version and permission mismatch reasons.
 
-From 1.3.1, `/vtb pack check` checks the disk configuration, hashes and local pack metadata without applying changes. Failures identify the location in chat and the console. `/vtb pack resend all` schedules up to five online players per second, recalculating their packs before scheduling. Duplicate runs are rejected; reload or shutdown cancels the remaining queue. Completion reports scheduling, not successful client loading. A running HTTP listener does not prove public reachability or successful client loading. See [resource packs](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs-English).
+From 1.3.5, `/vtb pack check` checks the disk configuration, hashes and local pack metadata without applying changes. Failures identify the location in chat and the console. `/vtb pack resend all` schedules up to five online players per second, recalculating their packs before scheduling. Duplicate runs are rejected; reload or shutdown cancels the remaining queue. Completion reports scheduling, not successful client loading. A running HTTP listener does not prove public reachability or successful client loading. See [resource packs](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs-English).
 
 ## Servers and entries
 
