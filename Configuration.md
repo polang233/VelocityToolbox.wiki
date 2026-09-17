@@ -1,6 +1,6 @@
 # 完整默认配置
 
-适用于 1.3.0。[配置源文件](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/config.yml)
+适用于 1.3.1。[配置源文件](https://github.com/polang233/VelocityToolbox/blob/main/src/main/resources/config.yml)
 
 已有配置不会自动覆盖，也不必整份替换。需要下发时再补充 resource-packs，不加这段也不会启用下发。启用前替换样例文件及子服名，删除不用的定义。
 
@@ -40,7 +40,7 @@ pack-host:
   # 本机 HTTP 端口，1–65535；公网访问需配置防火墙或端口映射。
   port: 8765
   # 玩家下载地址前缀，如 http://公网IP:8765 或 https://packs.example.com；不带查询参数或片段。
-  # 留空自动选本机局域网地址；公网服请填写可访问的地址。
+  # 留空自动选本机局域网地址；选到内网地址时会提示，公网服请填写可访问的地址。
   # @survival.zip 对应 <public-url>/packs/survival.zip；HTTPS 需自行配置反代。
   public-url: ""
   # ZIP 目录：相对插件数据目录，也可填绝对路径。
@@ -69,6 +69,7 @@ pack-host:
 resource-packs:
   # false 时不校验下列资源文件，也不下发。
   # 开启时会校验全部包定义，需准备示例文件或删除不用的定义和分配。
+  # 用于下发的本地 ZIP 须在根目录包含合法 pack.mcmeta，元数据上限 64 KiB。
   enabled: false
   # 各变体的默认下发设置。
   settings:
