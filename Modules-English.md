@@ -4,7 +4,9 @@
 
 ## Plugin management
 
-Use `/vtb plugin list` to list metadata, `inspect id` to inspect dependencies and resources, and `load file.jar`, `unload id` or `reload id` to manage plugins.
+Use `/vtb plugin list` to list metadata, `inspect id` to inspect dependencies and resources, and `load name`, `unload id` or `reload id` to manage plugins.
+
+`load` accepts names without `.jar` or partial names, such as `/vtb plugin load MyPlugin`. Multiple matches are listed for selection; Tab completion is also available.
 
 Required dependencies block unloading. VTB cleans registered commands, listeners, tasks, identifiable channels and class loaders. Plugins must close their own threads and external connections. Inspection cannot guarantee safe hot updates.
 

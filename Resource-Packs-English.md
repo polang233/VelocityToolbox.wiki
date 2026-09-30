@@ -1,5 +1,15 @@
 # Resource packs
 
+## Keep packs across server switches (1.3.7+)
+
+Set `keep-existing: true` on a server assignment (or on `servers.default`) to preserve VTB packs already offered during this proxy connection. Players who have not received a pack get no new request on that server. The `packs` field can be omitted or explicitly set to `[]`; a nonempty list cannot be combined with this flag. Without the flag, the existing replacement/removal behavior is unchanged.
+
+`servers.default` applies only to servers without their own assignment. Explicit assignments replace it entirely, including `keep-existing`. For “download on survival, keep elsewhere”, set `default: { keep-existing: true }` and `survival: { packs: [survival] }`. No lobby entry is needed: an explicit `lobby: { packs: [] }` would instead remove VTB packs on modern clients. Initial lobby login sends nothing; returning to survival keeps an unchanged pack.
+
+Unsent delayed requests are cancelled when entering a passive server. Requests already sent can finish there and retain their original timeout/required policy. Passive servers do not issue retries or manual/batched resends. Returning to an assigned server keeps an unchanged pack and applies changed choices. Reloading while on a passive server preserves the old pack until the player returns to an assigned server. Disconnecting, disabling delivery, or unloading VTB still cleans up the session. Switching servers sends no retention notice to the player; pack status shows the policy only to the command caller. The bundled config includes a retaining `lobby` example and a clearing `vanilla` example.
+
+Protected ZIPs with a nonempty `pack.mcmeta/` payload are accepted using Java ZipFile's normal lookup semantics. The 64 KiB limit applies to actual decoded bytes rather than potentially obfuscated header sizes. Empty directories, ambiguous metadata aliases, oversized payloads and malformed metadata remain rejected.
+
 [中文](https://github.com/polang233/VelocityToolbox/wiki/Resource-Packs)
 
 resource-packs sets network-wide defaults and chooses packs by backend, client version and permission; pack-host serves ZIP files over HTTP. Both default to disabled. Hosted sources need pack-host and a public-url reachable by players. External URLs work without local hosting.
@@ -38,6 +48,8 @@ There are three source forms:
 For example, `public-url: "https://packs.example.com"` and `@survival.zip` produce `https://packs.example.com/packs/survival.zip`.
 
 `public-url` does not configure port forwarding or HTTPS. A reverse-proxy path prefix is allowed; credentials, queries and fragments are not. In the current version, leaving it empty selects a LAN address such as `192.168.1.10`, which Internet players usually cannot reach. For public servers, set a reachable IP or domain and configure port forwarding or a reverse proxy. Inspect generated URLs with `/vtb pack list` and test downloads from an external network.
+
+pack-host is public HTTP with rate limits. Anyone who knows the full URL can download the ZIP. The ticket query parameter only correlates overload retries; it is not a login or download password. Pack-selection permissions are not HTTP authorization either.
 
 ## Example
 
@@ -90,6 +102,8 @@ SHA-1 identifies the ZIP bytes for caching, update detection and download checks
 
 ## Selection and delivery
 
+If a configured `@filename.zip` is missing from `packs-directory` during startup or reload, VTB logs its configuration path and filename and skips that variant. If every variant of a pack is missing, assigned servers receive no offer for that pack. Other valid packs continue to be offered. Restore the file and run `/vtb reload` to enable it again.
+
 Each pack uses the first variant matching both version and permission conditions. An unmatched pack is skipped. Omitted conditions match everyone; put fallback variants last.
 
 versions shares the server-versions parser and matching rules. min/max are inclusive and default to Velocity's supported bounds; max: max follows proxy updates. A nonempty allow list further restricts the range; deny takes precedence. Quote version names or use integer protocol IDs. Versions sharing a protocol match together.
@@ -123,11 +137,11 @@ VTB serves local ZIPs over GET/HEAD with hashes, request limits and download con
 
 Empty public-url still selects a local address and logs a short warning when it selects a LAN address. It generates client links but does not discover a public IP, configure port forwarding, DNS, HTTPS or a CDN. Verify a public download from an external network.
 
-File boundary checks, request size limits, IP record expiry, hidden directory listings and overload retries are handled internally. URLs can be shared; pack-selection permissions are not HTTP download authorization. Use a reverse proxy or dedicated file service for TLS, large traffic attacks and slow-header protection. Application limits begin after header parsing. [JDK HTTP limitations](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.httpserver/module-summary.html)
+File boundary checks, request size limits, IP record expiry, hidden directory listings and overload retries are handled internally. pack-host is public HTTP: URLs can be shared, pack-selection permissions are not download authorization, and ticket query parameters are not either. Use a reverse proxy or dedicated file service for TLS, large traffic attacks and slow-header protection. Application limits begin after header parsing. [JDK HTTP limitations](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.httpserver/module-summary.html)
 
 ### Owner settings
 
-pack-host.security exposes seven options:
+pack-host.security exposes only the options that take effect. Start with the defaults. Obsolete internal keys such as show-index or burst-per-ip fail reload and name the key; remove them.
 
 - max-downloads / max-downloads-per-ip: global and per-IP concurrent downloads; players sharing a public IP share limits.
 - requests-per-minute-per-ip: per-IP refill rate, including HEAD and invalid paths, with a short burst allowance.

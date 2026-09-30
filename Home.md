@@ -1,6 +1,6 @@
-# VelocityToolbox 使用文档
+# VelocityToolBox 使用文档
 
-Velocity 4.0+ 运维工具箱，需要 Java 25+。
+Velocity 运维工具箱。
 
 - [安装、功能与截图](https://github.com/polang233/VelocityToolbox#安装)
 - [模块、命令与权限](https://github.com/polang233/VelocityToolbox/wiki/Modules)

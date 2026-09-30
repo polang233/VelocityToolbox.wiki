@@ -8,7 +8,9 @@
 
 - `/vtb plugin list`：名称、版本、作者；悬停显示依赖等详情。
 - `/vtb plugin inspect 插件ID`：基本信息、依赖、已登记资源和风险。
-- `/vtb plugin load 文件.jar`、`unload 插件ID`、`reload 插件ID`：执行热管理并报告清理结果。
+- `/vtb plugin load 名称`、`unload 插件ID`、`reload 插件ID`：执行热管理并报告清理结果。
+
+`load` 可省略 `.jar` 或输入部分名称，例如 `/vtb plugin load MyPlugin`。匹配到多个文件时会列出候选，也可用 Tab 补全。
 
 正在被硬依赖的插件不能卸载。清理包括命令、监听器、任务、部分通道和类加载器；插件自建线程、数据库和外部连接仍需它自己关闭。检查结果不等于任意插件都可安全热更新。
 
